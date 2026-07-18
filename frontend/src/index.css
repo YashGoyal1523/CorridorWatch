@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #0b1210;
+  --color-surface: #121a18;
+  --color-surface-raised: #16201d;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+
+  --color-ink: #ffffff;
+  --color-ink-secondary: #c3c2b7;
+  --color-ink-muted: #898781;
+
+  --color-accent: #3987e5;
+  --color-accent-ink: #eaf1fc;
+
+  --color-good: #0ca30c;
+  --color-warning: #fab219;
+  --color-critical: #d03b3b;
+
+  --animate-fade-in: fade-in 0.35s ease-out both;
+  --animate-fade-in-up: fade-in-up 0.4s ease-out both;
+  --animate-grow-y: grow-y 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes grow-y {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.7); opacity: 0.7; }
+    70% { transform: scale(1.8); opacity: 0; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+}
+
+@layer base {
+  body {
+    @apply m-0 bg-page text-ink antialiased;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  tbody tr {
+    @apply transition-colors;
+  }
+
+  tbody tr:hover {
+    @apply bg-white/[0.03];
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold tracking-tight;
+  }
+
+  h1 { @apply text-2xl; }
+  h2 { @apply text-xl; }
+  h3 { @apply text-base; }
+  h4 { @apply text-sm text-ink-secondary uppercase tracking-wide; }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input,
+  select {
+    @apply rounded-md border border-hairline bg-page px-3 py-2 text-sm text-ink outline-none transition-colors;
+  }
+
+  input:focus,
+  select:focus {
+    @apply border-accent;
+  }
+
+  input[type="range"] {
+    @apply h-1.5 cursor-pointer appearance-none rounded-full bg-white/10 p-0 accent-accent;
+  }
+
+  button {
+    @apply cursor-pointer rounded-md border border-hairline bg-white/[0.04] px-3 py-1.5 text-sm font-medium text-ink transition-colors;
+  }
+
+  button:hover:not(:disabled) {
+    @apply border-accent/50 bg-white/[0.08];
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed opacity-40;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-hairline bg-surface p-5;
+  }
+
+  .btn-primary {
+    @apply border-accent bg-accent text-white;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    @apply border-accent bg-accent/85;
+  }
+
+  .btn-danger {
+    @apply border-critical/40 text-critical;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    @apply border-critical bg-critical/10;
+  }
+
+  .link {
+    @apply text-accent hover:underline;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide;
+  }
+
+  .badge-green { @apply bg-good/15 text-good; }
+  .badge-amber { @apply bg-warning/15 text-warning; }
+  .badge-red { @apply bg-critical/15 text-critical; }
+
+  .badge-simulated {
+    @apply bg-white/10 text-ink-muted italic;
+  }
+
+  .card {
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+    transform: translateY(-2px);
+  }
+
+  /* Leaflet divIcon markers are raw HTML outside React, so the pulse ring is
+     plain CSS rather than a Tailwind utility. */
+  .hub-marker {
+    position: relative;
+    width: 16px;
+    height: 16px;
+  }
+
+  .hub-marker__dot {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    border: 2px solid var(--color-page);
+  }
+
+  .hub-marker__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    animation: pulse-ring 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .status-pulse {
+    position: relative;
+  }
+
+  .status-pulse::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: currentColor;
+    animation: pulse-ring 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
